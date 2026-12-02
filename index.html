@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deep Vedic, Pythagorean & Kua Numerology Blueprint</title>
+  <title>Complete Vedic, Karmic, Kua & 12-Month Numerology Dossier</title>
   <style>
     :root {
       --bg: #FAF7F2;
@@ -23,7 +23,7 @@
       line-height: 1.65;
       padding: 20px 14px 60px;
     }
-    .container { max-width: 740px; margin: 0 auto; }
+    .container { max-width: 780px; margin: 0 auto; }
     header {
       text-align: center;
       padding: 18px 10px 24px;
@@ -100,7 +100,7 @@
       letter-spacing: 1px;
       color: var(--gold);
       font-weight: 700;
-      margin: 18px 0 10px;
+      margin: 22px 0 10px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 4px;
     }
@@ -150,14 +150,14 @@
     .report-body h4 {
       color: var(--teal);
       font-size: 17px;
-      margin: 22px 0 8px;
+      margin: 24px 0 8px;
       padding-bottom: 5px;
       border-bottom: 1px solid var(--border);
     }
     .report-body p { margin-bottom: 11px; font-size: 15px; color: #2F2A2B; }
     .report-body ul { padding-left: 20px; margin-bottom: 14px; }
     .report-body li { margin-bottom: 6px; font-size: 15px; }
-    .actions { display: flex; gap: 10px; margin-top: 20px; }
+    .actions { display: flex; gap: 10px; margin-top: 22px; }
     .btn-secondary {
       background: var(--bg);
       color: var(--ink);
@@ -172,9 +172,9 @@
 <body>
   <div class="container">
     <header>
-      <div class="badge">Complete Multi-System Blueprint</div>
-      <h1>Vedic, Karmic & Kua Alignment</h1>
-      <p>Core Numbers • Soul Urge • Karmic Debt & Lessons • Pinnacles & Challenges • Planes of Expression • Kua Vastu</p>
+      <div class="badge">Complete Master Numerology Dossier</div>
+      <h1>Life, Love, Career, Karmic & 12-Month Blueprint</h1>
+      <p>Vedic & Chaldean Core • Marriage, Love, Money & Health • Karmic Debt & Lessons • Pinnacles • Kua • 12-Month Forecast</p>
     </header>
 
     <div class="card">
@@ -195,11 +195,11 @@
         </div>
       </div>
 
-      <button id="calcBtn" onclick="generateChart()">Generate Complete Deep Blueprint</button>
+      <button id="calcBtn" onclick="generateChart()">Generate Complete Master Dossier</button>
       <div id="errorBox" class="error-box"></div>
     </div>
 
-    <div id="loader" class="loader">Mapping core numbers, karmic lessons, life pinnacles, planes of expression & Kua Vastu...</div>
+    <div id="loader" class="loader">Calculating core numbers, love & marriage compatibility, karmic cycles, Kua Vastu & next 12 months...</div>
 
     <div id="result" class="card">
       <div class="score-banner">
@@ -240,12 +240,27 @@
           <div class="stat-val" id="matVal">-</div>
           <div class="stat-sub" id="matSub">-</div>
         </div>
+        <div class="stat">
+          <div class="stat-label">Hidden Passion</div>
+          <div class="stat-val" id="passionVal">-</div>
+          <div class="stat-sub" id="passionSub">-</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Subconscious Self</div>
+          <div class="stat-val" id="subSelfVal">-</div>
+          <div class="stat-sub">Crisis Resilience (1–9)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Current Personal Year</div>
+          <div class="stat-val" id="currPyVal">-</div>
+          <div class="stat-sub" id="currPySub">-</div>
+        </div>
       </div>
 
-      <div class="sec-title">2. Karmic Debt & Karmic Lessons (Missing Traits)</div>
+      <div class="sec-title">2. Karmic Debt & Karmic Lessons (Subconscious Blocks)</div>
       <div class="pill-box" id="karmicSummaryBox"></div>
 
-      <div class="sec-title">3. Four Life Pinnacles & Challenges</div>
+      <div class="sec-title">3. Four Life Pinnacles & Challenges (Life Phases)</div>
       <table>
         <thead>
           <tr>
@@ -258,16 +273,29 @@
         <tbody id="cyclesBody"></tbody>
       </table>
 
-      <div class="sec-title">4. Planes of Expression (Temperament Distribution)</div>
+      <div class="sec-title">4. Planes of Expression (Temperament Wiring)</div>
       <div class="grid-2" id="planesGrid"></div>
 
       <div class="sec-title">5. Astro-Vastu Kua Number & Directional Matrix</div>
       <div class="pill-box" id="kuaSummaryBox"></div>
 
+      <div class="sec-title">6. Rolling 12-Month Personal Forecast (Personal Year & Month)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Month & Year</th>
+            <th>Personal Year</th>
+            <th>Personal Month</th>
+            <th>Key Monthly Focus</th>
+          </tr>
+        </thead>
+        <tbody id="forecastBody"></tbody>
+      </table>
+
       <div id="reportBody" class="report-body"></div>
 
       <div class="actions">
-        <button class="btn-secondary" onclick="copyReport()">Copy Full Blueprint</button>
+        <button class="btn-secondary" onclick="copyReport()">Copy Complete Dossier</button>
         <button class="btn-secondary" onclick="window.print()">Save as PDF / Print</button>
       </div>
     </div>
@@ -301,6 +329,18 @@
       Mental: ["A", "G", "H", "J", "L", "N", "P"],
       Emotional: ["B", "I", "O", "R", "S", "T", "X", "Z"],
       Intuitive: ["C", "F", "K", "Q", "U", "V", "Y"]
+    };
+
+    const personalThemes = {
+      1: "New initiatives, independent leadership, fresh career or personal starts",
+      2: "Patience, diplomacy, relationship harmony, behind-the-scenes alliances",
+      3: "Creative expression, networking, communication, social & media expansion",
+      4: "Disciplined execution, systems building, financial budgeting, health routine",
+      5: "Rapid change, travel, marketing breakthroughs, adaptable pivots",
+      6: "Marriage, family duties, home comfort, financial & client trust",
+      7: "Deep research, spiritual reflection, strategic analysis, inner recalibration",
+      8: "Financial harvest, authority, business scaling, major karmic rewards",
+      9: "Completion, release of old baggage, humanitarian service, preparing next cycle"
     };
 
     const kuaDetails = {
@@ -371,6 +411,16 @@
 
       const maturity = reduceNum(bhagyank + pythagoreanTotal, true);
 
+      // Hidden Passion & Subconscious Self
+      const freq = {};
+      letters.forEach(c => {
+        const val = pythMap[c];
+        freq[val] = (freq[val] || 0) + 1;
+      });
+      const maxCount = Math.max(...Object.values(freq), 0);
+      const hiddenPassions = Object.keys(freq).filter(k => freq[k] === maxCount).map(Number);
+      const subconsciousSelf = Object.keys(freq).length;
+
       // Karmic Debt check (13, 14, 16, 19)
       const karmicCandidates = [
         { label: "Birth Day", val: day },
@@ -387,7 +437,7 @@
         }
       });
 
-      // Karmic Lessons (missing numbers 1-9 in Pythagorean name)
+      // Karmic Lessons (missing numbers 1-9)
       const presentNums = new Set(letters.map(c => pythMap[c]));
       const karmicLessons = [];
       for (let i = 1; i <= 9; i++) {
@@ -419,6 +469,24 @@
       const kua = computeKua(year, gender);
       const kuaInfo = kuaDetails[kua];
 
+      // Rolling 12-Month Personal Year & Personal Month Forecast
+      const now = new Date();
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const forecast12 = [];
+      for (let i = 0; i < 12; i++) {
+        const dt = new Date(now.getFullYear(), now.getMonth() + i, 1);
+        const calYear = dt.getFullYear();
+        const calMonth = dt.getMonth() + 1;
+        const py = reduceNum(sumDigits(day) + sumDigits(month) + sumDigits(calYear));
+        const pm = reduceNum(py + calMonth);
+        forecast12.push({
+          label: `${monthNames[dt.getMonth()]} ${calYear}`,
+          py,
+          pm,
+          theme: personalThemes[pm]
+        });
+      }
+
       // Alignment Score
       let score = 62;
       if (friends[mulank]?.includes(chaldeanTotal)) score += 16;
@@ -426,7 +494,7 @@
       if (friends[mulank]?.includes(bhagyank)) score += 6;
       if (chaldeanTotal === mulank || chaldeanTotal === bhagyank) score = Math.min(98, score + 4);
 
-      // Populate UI Cards
+      // Populate Visual Cards
       document.getElementById("scoreVal").textContent = `${score}%`;
       document.getElementById("harmonySummary").textContent =
         score >= 85 ? "Strong Planetary Harmony between Name & Birth Numbers" :
@@ -445,6 +513,11 @@
       document.getElementById("persSub").textContent = planets[reduceNum(personality)];
       document.getElementById("matVal").textContent = maturity;
       document.getElementById("matSub").textContent = planets[reduceNum(maturity)];
+      document.getElementById("passionVal").textContent = hiddenPassions.join(", ");
+      document.getElementById("passionSub").textContent = `${maxCount}x repetition mastery`;
+      document.getElementById("subSelfVal").textContent = `${subconsciousSelf} / 9`;
+      document.getElementById("currPyVal").textContent = `Year ${forecast12[0].py}`;
+      document.getElementById("currPySub").textContent = planets[forecast12[0].py];
 
       document.getElementById("karmicSummaryBox").innerHTML = `
         <strong>Karmic Debt Numbers:</strong> ${karmicDebts.length ? karmicDebts.join(", ") : "None (Clear Karmic Slate)"}<br/>
@@ -474,6 +547,15 @@
         <span style="color:#B42318;"><strong>Unlucky Directions:</strong> ${kuaInfo.unlucky}</span>
       `;
 
+      document.getElementById("forecastBody").innerHTML = forecast12.map(item => `
+        <tr>
+          <td><strong>${item.label}</strong></td>
+          <td>Year ${item.py}</td>
+          <td><strong>Month ${item.pm}</strong> (${planets[item.pm].split(" ")[0]})</td>
+          <td>${item.theme}</td>
+        </tr>
+      `).join("");
+
       const btn = document.getElementById("calcBtn");
       const loader = document.getElementById("loader");
       const result = document.getElementById("result");
@@ -490,8 +572,9 @@
             name, dob, gender, mulank, bhagyank,
             chaldeanTotal, chaldeanCompound, pythagoreanTotal,
             soulUrge, personality, maturity,
+            hiddenPassions, subconsciousSelf,
             karmicDebts, karmicLessons, pinnacles, planes,
-            kua, kuaInfo, alignmentScore: score
+            kua, kuaInfo, forecast12, alignmentScore: score
           })
         });
         const data = await res.json();
@@ -511,7 +594,7 @@
     function copyReport() {
       const text = document.getElementById("result").innerText;
       navigator.clipboard.writeText(text);
-      alert("Complete Deep Numerology & Kua Blueprint copied to clipboard!");
+      alert("Complete Master Numerology Dossier copied to clipboard!");
     }
   </script>
 </body>
