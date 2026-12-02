@@ -3,76 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Name & Destiny Alignment Audit</title>
+  <title>Vedic Numerology & Name Alignment Chart</title>
   <style>
     :root {
       --bg: #FAF7F2;
-      --surface: #FFFFFF;
+      --card: #FFFFFF;
       --ink: #231F20;
-      --muted: #635D5C;
-      --gold: #B8860B;
-      --teal: #1E565C;
-      --teal-dark: #153E42;
-      --border: #E6DFD5;
+      --muted: #665E57;
+      --gold: #B08D57;
+      --teal: #1E5F5B;
+      --border: #E6DFD3;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
-      padding: 24px 16px;
+      line-height: 1.65;
+      padding: 20px 14px 50px;
     }
-
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
+    .container { max-width: 680px; margin: 0 auto; }
     header {
       text-align: center;
+      padding: 18px 10px 26px;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 24px;
     }
-
     .badge {
       display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-size: 11px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--teal);
-      background: rgba(30, 86, 92, 0.08);
-      padding: 4px 12px;
-      border-radius: 99px;
+      border: 1px solid var(--teal);
+      padding: 3px 10px;
+      border-radius: 20px;
       margin-bottom: 10px;
+      font-weight: 600;
     }
-
-    h1 {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    header p {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
+    h1 { font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 14px; }
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 4px 20px rgba(35, 31, 32, 0.04);
+      padding: 22px;
+      box-shadow: 0 4px 18px rgba(35, 31, 32, 0.04);
       margin-bottom: 20px;
     }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
     label {
       display: block;
       font-size: 13px;
@@ -80,257 +58,250 @@
       margin-bottom: 6px;
       color: var(--ink);
     }
-
-    input, select {
+    input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 13px 14px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 15px;
-      background: #FFFEFC;
+      border-radius: 10px;
+      font-size: 16px;
+      margin-bottom: 16px;
+      background: #FCFBF9;
       color: var(--ink);
     }
-
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--teal);
-    }
-
-    .btn-primary {
+    input:focus { outline: none; border-color: var(--gold); }
+    button {
       width: 100%;
       padding: 14px;
       background: var(--teal);
-      color: #FFFFFF;
+      color: #fff;
       border: none;
-      border-radius: 8px;
-      font-size: 15px;
+      border-radius: 10px;
+      font-size: 16px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s;
     }
-
-    .btn-primary:hover { background: var(--teal-dark); }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    #result-section { display: none; }
-
-    .metrics-grid {
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+    #result { display: none; }
+    .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
       margin-bottom: 18px;
     }
-
-    .metric-box {
-      background: var(--bg);
+    .stat {
+      background: #FAF7F2;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 8px;
+      padding: 14px;
       text-align: center;
     }
-
-    .metric-box span {
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-
-    .metric-box strong {
-      font-size: 22px;
-      color: var(--gold);
-    }
-
-    .ai-insight {
-      background: rgba(30, 86, 92, 0.05);
-      border-left: 3px solid var(--teal);
-      padding: 14px 16px;
-      border-radius: 0 8px 8px 0;
-      font-size: 14.5px;
+    .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+    .stat-val { font-size: 24px; font-weight: 700; color: var(--teal); margin: 4px 0 2px; }
+    .stat-sub { font-size: 12px; color: var(--gold); font-weight: 600; }
+    .score-banner {
+      background: linear-gradient(135deg, #1E5F5B, #164744);
+      color: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
       margin-bottom: 20px;
     }
-
-    .cta-box {
-      border: 1px solid var(--gold);
-      background: linear-gradient(180deg, #FFFDF8 0%, #FAF4E6 100%);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .cta-box h3 {
-      font-size: 18px;
-      margin-bottom: 6px;
-    }
-
-    .cta-box p {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .btn-gold {
-      display: block;
-      width: 100%;
-      padding: 14px;
-      background: var(--gold);
-      color: #FFFFFF;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 15px;
-      margin-bottom: 10px;
-    }
-
-    .btn-outline {
-      display: block;
-      width: 100%;
-      padding: 11px;
-      background: transparent;
+    .score-banner .num { font-size: 34px; font-weight: 800; color: #F3D9A4; }
+    .report-body h4 {
       color: var(--teal);
-      border: 1px solid var(--teal);
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
+      font-size: 17px;
+      margin: 20px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
     }
+    .report-body h4:first-child { margin-top: 4px; }
+    .report-body p { margin-bottom: 12px; font-size: 15px; color: #2F2A2B; }
+    .report-body ul { padding-left: 20px; margin-bottom: 14px; }
+    .report-body li { margin-bottom: 6px; font-size: 15px; }
+    .actions { display: flex; gap: 10px; margin-top: 20px; }
+    .btn-secondary {
+      background: #FAF7F2;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      padding: 11px;
+    }
+    .loader { text-align: center; padding: 24px; color: var(--muted); font-size: 14px; display: none; }
+    .error-box { color: #B42318; background: #FEF3F2; border: 1px solid #FECDCA; padding: 12px; border-radius: 8px; font-size: 14px; display: none; margin-top: 12px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="badge">Free Instant Diagnostic</div>
-      <h1>Name &amp; Life-Path Alignment Audit</h1>
-      <p>Check whether your current name vibration supports or blocks your birth numbers.</p>
+      <div class="badge">100% Free Vedic & Chaldean Chart</div>
+      <h1>Name & Life-Path Alignment</h1>
+      <p>Complete Mulank, Bhagyank, Chaldean Compound & Planetary Compatibility Report</p>
     </header>
 
     <div class="card">
-      <form id="audit-form">
-        <div class="form-group">
-          <label for="fullName">Full Name (as commonly used)</label>
-          <input type="text" id="fullName" placeholder="e.g., Aarav Sharma" required />
-        </div>
-        <div class="form-group">
-          <label for="dob">Date of Birth</label>
-          <input type="date" id="dob" required />
-        </div>
-        <div class="form-group">
-          <label for="focusArea">Primary Current Focus</label>
-          <select id="focusArea">
-            <option value="Career & Business Growth">Career &amp; Business Growth</option>
-            <option value="Financial Stability">Financial Stability</option>
-            <option value="Baby Naming / Spelling Correction">Baby Naming / Spelling Correction</option>
-            <option value="Relationships & Peace">Relationships &amp; Peace</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-primary" id="submit-btn">Generate Free Alignment Score</button>
-      </form>
+      <label for="fullName">Full Name (as commonly used)</label>
+      <input type="text" id="fullName" placeholder="e.g., Swapnanta Kumar Das" required />
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" required />
+
+      <button id="calcBtn" onclick="generateChart()">Generate Full Free Chart</button>
+      <div id="errorBox" class="error-box"></div>
     </div>
 
-    <div class="card" id="result-section">
-      <div class="metrics-grid">
-        <div class="metric-box">
-          <span>Driver (Mulank)</span>
-          <strong id="driver-val">-</strong>
+    <div id="loader" class="loader">Calculating planetary harmonics & preparing your complete chart...</div>
+
+    <div id="result" class="card">
+      <div class="score-banner">
+        <div style="font-size:12px; text-transform:uppercase; letter-spacing:1px; opacity:0.9;">Name-to-Birth Alignment Score</div>
+        <div class="num" id="scoreVal">--%</div>
+        <div style="font-size:13px; opacity:0.95;" id="harmonySummary">--</div>
+      </div>
+
+      <div class="grid">
+        <div class="stat">
+          <div class="stat-label">Mulank (Psychic)</div>
+          <div class="stat-val" id="mulankVal">-</div>
+          <div class="stat-sub" id="mulankPlanet">-</div>
         </div>
-        <div class="metric-box">
-          <span>Conductor (Bhagyank)</span>
-          <strong id="conductor-val">-</strong>
+        <div class="stat">
+          <div class="stat-label">Bhagyank (Destiny)</div>
+          <div class="stat-val" id="bhagyankVal">-</div>
+          <div class="stat-sub" id="bhagyankPlanet">-</div>
         </div>
-        <div class="metric-box">
-          <span>Chaldean Name</span>
-          <strong id="name-val">-</strong>
+        <div class="stat">
+          <div class="stat-label">Chaldean Name</div>
+          <div class="stat-val" id="chaldeanVal">-</div>
+          <div class="stat-sub" id="chaldeanPlanet">-</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Pythagorean Name</div>
+          <div class="stat-val" id="pythVal">-</div>
+          <div class="stat-sub" id="pythPlanet">-</div>
         </div>
       </div>
 
-      <div class="ai-insight" id="ai-text">Analyzing vibration synergy...</div>
+      <div id="reportBody" class="report-body"></div>
 
-      <div class="cta-box">
-        <h3>Unlock Your Full 1-on-1 Correction Blueprint</h3>
-        <p>Get exact spelling adjustments, signature geometry, and favorable dates tailored to your complete chart.</p>
-        <a href="https://rzp.io/l/YOUR_PAYMENT_LINK" target="_blank" class="btn-gold">
-          Book 20-Min Priority Consultation (₹999)
-        </a>
-        <a href="#" id="whatsapp-link" target="_blank" class="btn-outline">
-          Ask a Question on WhatsApp First
-        </a>
+      <div class="actions">
+        <button class="btn-secondary" onclick="copyReport()">Copy Full Report</button>
+        <button class="btn-secondary" onclick="window.print()">Save as PDF / Print</button>
       </div>
     </div>
   </div>
 
   <script>
-    const CHALDEAN = {
-      A:1, I:1, J:1, Q:1, Y:1,
-      B:2, K:2, R:2,
-      C:3, G:3, L:3, S:3,
-      D:4, M:4, T:4,
-      E:5, H:5, N:5, X:5,
-      U:6, V:6, W:6,
-      O:7, Z:7,
-      F:8, P:8
+    const planets = {
+      1: "Sun (Surya)", 2: "Moon (Chandra)", 3: "Jupiter (Guru)",
+      4: "Rahu (Uranus)", 5: "Mercury (Budha)", 6: "Venus (Shukra)",
+      7: "Ketu (Neptune)", 8: "Saturn (Shani)", 9: "Mars (Mangal)"
     };
 
-    function reduceToSingle(num) {
-      while (num > 9) {
-        num = String(num).split('').reduce((sum, d) => sum + Number(d), 0);
+    const friends = {
+      1: [1, 2, 3, 5, 9], 2: [1, 2, 3, 5], 3: [1, 2, 3, 5, 9],
+      4: [1, 5, 6, 7, 8], 5: [1, 2, 3, 5, 6], 6: [4, 5, 6, 7, 8],
+      7: [2, 4, 6, 7], 8: [4, 5, 6, 8], 9: [1, 2, 3, 6, 9]
+    };
+
+    const chaldeanMap = {
+      A:1, I:1, J:1, Q:1, Y:1, B:2, K:2, R:2, C:3, G:3, L:3, S:3,
+      D:4, M:4, T:4, E:5, H:5, N:5, X:5, U:6, V:6, W:6, O:7, Z:7, F:8, P:8
+    };
+
+    const pythMap = {
+      A:1, J:1, S:1, B:2, K:2, T:2, C:3, L:3, U:3, D:4, M:4, V:4,
+      E:5, N:5, W:5, F:6, O:6, X:6, G:7, P:7, Y:7, H:8, Q:8, Z:8, I:9, R:9
+    };
+
+    function reduceNum(n) {
+      while (n > 9) {
+        n = String(n).split("").reduce((a, b) => a + Number(b), 0);
       }
-      return num;
+      return n;
     }
 
-    function computeNumbers(name, dobStr) {
-      const cleanName = name.toUpperCase().replace(/[^A-Z]/g, '');
-      const nameCompound = cleanName.split('').reduce((sum, ch) => sum + (CHALDEAN[ch] || 0), 0);
-      const nameSingle = reduceToSingle(nameCompound);
+    async function generateChart() {
+      const name = document.getElementById("fullName").value.trim();
+      const dob = document.getElementById("dob").value;
+      const errorBox = document.getElementById("errorBox");
+      errorBox.style.display = "none";
 
-      const [year, month, day] = dobStr.split('-');
-      const driver = reduceToSingle(Number(day));
-      const allDigits = (year + month + day).split('').reduce((sum, d) => sum + Number(d), 0);
-      const conductor = reduceToSingle(allDigits);
+      if (!name || !dob) {
+        errorBox.textContent = "Please enter both your full name and date of birth.";
+        errorBox.style.display = "block";
+        return;
+      }
 
-      return { driver, conductor, nameCompound, nameSingle };
-    }
+      const [year, month, day] = dob.split("-").map(Number);
+      const mulank = reduceNum(day);
+      const bhagyank = reduceNum(
+        String(year).split("").concat(String(month).split(""), String(day).split(""))
+          .reduce((a, b) => a + Number(b), 0)
+      );
 
-    document.getElementById('audit-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('submit-btn');
-      const name = document.getElementById('fullName').value.trim();
-      const dob = document.getElementById('dob').value;
-      const focusArea = document.getElementById('focusArea').value;
+      const cleanLetters = name.toUpperCase().replace(/[^A-Z]/g, "").split("");
+      const chaldeanCompound = cleanLetters.reduce((sum, ch) => sum + (chaldeanMap[ch] || 0), 0);
+      const chaldeanTotal = reduceNum(chaldeanCompound);
+      const pythagoreanCompound = cleanLetters.reduce((sum, ch) => sum + (pythMap[ch] || 0), 0);
+      const pythagoreanTotal = reduceNum(pythagoreanCompound);
+
+      let score = 62;
+      if (friends[mulank]?.includes(chaldeanTotal)) score += 16;
+      if (friends[bhagyank]?.includes(chaldeanTotal)) score += 14;
+      if (friends[mulank]?.includes(bhagyank)) score += 6;
+      if (chaldeanTotal === mulank || chaldeanTotal === bhagyank) score = Math.min(98, score + 4);
+
+      document.getElementById("mulankVal").textContent = mulank;
+      document.getElementById("mulankPlanet").textContent = planets[mulank];
+      document.getElementById("bhagyankVal").textContent = bhagyank;
+      document.getElementById("bhagyankPlanet").textContent = planets[bhagyank];
+      document.getElementById("chaldeanVal").textContent = `${chaldeanCompound} → ${chaldeanTotal}`;
+      document.getElementById("chaldeanPlanet").textContent = planets[chaldeanTotal];
+      document.getElementById("pythVal").textContent = `${pythagoreanCompound} → ${pythagoreanTotal}`;
+      document.getElementById("pythPlanet").textContent = planets[pythagoreanTotal];
+      document.getElementById("scoreVal").textContent = `${score}%`;
+      document.getElementById("harmonySummary").textContent =
+        score >= 85 ? "Strong Planetary Harmony between Name & Birth Numbers" :
+        score >= 72 ? "Balanced Vibration with Moderate Scope for Phonetic Refinement" :
+        "Planetary Friction Detected — Directional & Mantra Remedies Recommended";
+
+      const btn = document.getElementById("calcBtn");
+      const loader = document.getElementById("loader");
+      const result = document.getElementById("result");
 
       btn.disabled = true;
-      btn.textContent = 'Calculating Alignment...';
-
-      const stats = computeNumbers(name, dob);
-      document.getElementById('driver-val').textContent = stats.driver;
-      document.getElementById('conductor-val').textContent = stats.conductor;
-      document.getElementById('name-val').textContent = `${stats.nameCompound} (${stats.nameSingle})`;
-
-      const waPhone = '919876543210';
-      const waText = encodeURIComponent(
-        `Hi! I just ran the Alignment Audit.\nName: ${name}\nDOB: ${dob}\nDriver/Conductor/Name: ${stats.driver} / ${stats.conductor} / ${stats.nameCompound}(${stats.nameSingle})\nFocus: ${focusArea}\nI'd like to book a consultation.`
-      );
-      document.getElementById('whatsapp-link').href = `https://wa.me/${waPhone}?text=${waText}`;
-
-      document.getElementById('result-section').style.display = 'block';
+      loader.style.display = "block";
+      result.style.display = "none";
 
       try {
-        const response = await fetch('/api/audit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, dob, focusArea, ...stats })
+        const res = await fetch("/api/audit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name, dob, mulank, bhagyank,
+            chaldeanTotal, chaldeanCompound,
+            pythagoreanTotal, alignmentScore: score
+          })
         });
-        const data = await response.json();
-        document.getElementById('ai-text').textContent = data.insight;
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to generate report");
+
+        document.getElementById("reportBody").innerHTML = data.reportHtml;
+        result.style.display = "block";
       } catch (err) {
-        document.getElementById('ai-text').textContent =
-          `Your Name Number ${stats.nameSingle} interacts directly with your Driver ${stats.driver} and Conductor ${stats.conductor} around ${focusArea}. While there is foundational momentum, a subtle friction point in your compound vibration (${stats.nameCompound}) warrants a personalized spelling and directional review.`;
+        errorBox.textContent = "Error: " + err.message;
+        errorBox.style.display = "block";
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Recalculate Audit';
+        loader.style.display = "none";
       }
-    });
+    }
+
+    function copyReport() {
+      const text = document.getElementById("result").innerText;
+      navigator.clipboard.writeText(text);
+      alert("Full Numerology Chart copied to clipboard!");
+    }
   </script>
 </body>
-  </html>
-  
+</html>
