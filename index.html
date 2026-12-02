@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vedic Numerology & Name Alignment Chart</title>
+  <title>Deep Vedic, Pythagorean & Kua Numerology Blueprint</title>
   <style>
     :root {
       --bg: #FAF7F2;
@@ -13,6 +13,7 @@
       --gold: #B08D57;
       --teal: #1E5F5B;
       --border: #E6DFD3;
+      --soft: #F5F0E6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -20,14 +21,14 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.65;
-      padding: 20px 14px 50px;
+      padding: 20px 14px 60px;
     }
-    .container { max-width: 680px; margin: 0 auto; }
+    .container { max-width: 740px; margin: 0 auto; }
     header {
       text-align: center;
-      padding: 18px 10px 26px;
+      padding: 18px 10px 24px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .badge {
       display: inline-block;
@@ -41,16 +42,18 @@
       margin-bottom: 10px;
       font-weight: 600;
     }
-    h1 { font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    h1 { font-size: 25px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
     header p { color: var(--muted); font-size: 14px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 4px 18px rgba(35, 31, 32, 0.04);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
     label {
       display: block;
       font-size: 13px;
@@ -58,17 +61,17 @@
       margin-bottom: 6px;
       color: var(--ink);
     }
-    input {
+    input, select {
       width: 100%;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 16px;
-      margin-bottom: 16px;
+      font-size: 15px;
+      margin-bottom: 14px;
       background: #FCFBF9;
       color: var(--ink);
     }
-    input:focus { outline: none; border-color: var(--gold); }
+    input:focus, select:focus { outline: none; border-color: var(--gold); }
     button {
       width: 100%;
       padding: 14px;
@@ -82,45 +85,81 @@
     }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
     #result { display: none; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .stat {
-      background: #FAF7F2;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
-    }
-    .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
-    .stat-val { font-size: 24px; font-weight: 700; color: var(--teal); margin: 4px 0 2px; }
-    .stat-sub { font-size: 12px; color: var(--gold); font-weight: 600; }
     .score-banner {
       background: linear-gradient(135deg, #1E5F5B, #164744);
       color: #fff;
       border-radius: 12px;
       padding: 18px;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .score-banner .num { font-size: 34px; font-weight: 800; color: #F3D9A4; }
+    .score-banner .num { font-size: 32px; font-weight: 800; color: #F3D9A4; }
+    .sec-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      font-weight: 700;
+      margin: 18px 0 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 560px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    .stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
+    .stat-val { font-size: 20px; font-weight: 700; color: var(--teal); margin: 3px 0 2px; }
+    .stat-sub { font-size: 11px; color: var(--gold); font-weight: 600; }
+    .pill-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: var(--soft); color: var(--teal); font-weight: 700; }
     .report-body h4 {
       color: var(--teal);
       font-size: 17px;
-      margin: 20px 0 8px;
+      margin: 22px 0 8px;
       padding-bottom: 5px;
       border-bottom: 1px solid var(--border);
     }
-    .report-body h4:first-child { margin-top: 4px; }
-    .report-body p { margin-bottom: 12px; font-size: 15px; color: #2F2A2B; }
+    .report-body p { margin-bottom: 11px; font-size: 15px; color: #2F2A2B; }
     .report-body ul { padding-left: 20px; margin-bottom: 14px; }
     .report-body li { margin-bottom: 6px; font-size: 15px; }
     .actions { display: flex; gap: 10px; margin-top: 20px; }
     .btn-secondary {
-      background: #FAF7F2;
+      background: var(--bg);
       color: var(--ink);
       border: 1px solid var(--border);
       font-size: 14px;
@@ -133,23 +172,34 @@
 <body>
   <div class="container">
     <header>
-      <div class="badge">100% Free Vedic & Chaldean Chart</div>
-      <h1>Name & Life-Path Alignment</h1>
-      <p>Complete Mulank, Bhagyank, Chaldean Compound & Planetary Compatibility Report</p>
+      <div class="badge">Complete Multi-System Blueprint</div>
+      <h1>Vedic, Karmic & Kua Alignment</h1>
+      <p>Core Numbers • Soul Urge • Karmic Debt & Lessons • Pinnacles & Challenges • Planes of Expression • Kua Vastu</p>
     </header>
 
     <div class="card">
-      <label for="fullName">Full Name (as commonly used)</label>
+      <label for="fullName">Full Birth / Official Name</label>
       <input type="text" id="fullName" placeholder="e.g., Swapnanta Kumar Das" required />
 
-      <label for="dob">Date of Birth</label>
-      <input type="date" id="dob" required />
+      <div class="row">
+        <div>
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" required />
+        </div>
+        <div>
+          <label for="gender">Gender (for Kua Formula)</label>
+          <select id="gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+      </div>
 
-      <button id="calcBtn" onclick="generateChart()">Generate Full Free Chart</button>
+      <button id="calcBtn" onclick="generateChart()">Generate Complete Deep Blueprint</button>
       <div id="errorBox" class="error-box"></div>
     </div>
 
-    <div id="loader" class="loader">Calculating planetary harmonics & preparing your complete chart...</div>
+    <div id="loader" class="loader">Mapping core numbers, karmic lessons, life pinnacles, planes of expression & Kua Vastu...</div>
 
     <div id="result" class="card">
       <div class="score-banner">
@@ -158,7 +208,8 @@
         <div style="font-size:13px; opacity:0.95;" id="harmonySummary">--</div>
       </div>
 
-      <div class="grid">
+      <div class="sec-title">1. Core Planetary & Expression Numbers</div>
+      <div class="grid-3">
         <div class="stat">
           <div class="stat-label">Mulank (Psychic)</div>
           <div class="stat-val" id="mulankVal">-</div>
@@ -175,16 +226,48 @@
           <div class="stat-sub" id="chaldeanPlanet">-</div>
         </div>
         <div class="stat">
-          <div class="stat-label">Pythagorean Name</div>
-          <div class="stat-val" id="pythVal">-</div>
-          <div class="stat-sub" id="pythPlanet">-</div>
+          <div class="stat-label">Soul Urge (Vowels)</div>
+          <div class="stat-val" id="soulUrgeVal">-</div>
+          <div class="stat-sub" id="soulUrgeSub">-</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Personality (Cons.)</div>
+          <div class="stat-val" id="persVal">-</div>
+          <div class="stat-sub" id="persSub">-</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Maturity Number</div>
+          <div class="stat-val" id="matVal">-</div>
+          <div class="stat-sub" id="matSub">-</div>
         </div>
       </div>
+
+      <div class="sec-title">2. Karmic Debt & Karmic Lessons (Missing Traits)</div>
+      <div class="pill-box" id="karmicSummaryBox"></div>
+
+      <div class="sec-title">3. Four Life Pinnacles & Challenges</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Cycle</th>
+            <th>Age Span</th>
+            <th>Pinnacle (Opportunity)</th>
+            <th>Challenge (Lesson)</th>
+          </tr>
+        </thead>
+        <tbody id="cyclesBody"></tbody>
+      </table>
+
+      <div class="sec-title">4. Planes of Expression (Temperament Distribution)</div>
+      <div class="grid-2" id="planesGrid"></div>
+
+      <div class="sec-title">5. Astro-Vastu Kua Number & Directional Matrix</div>
+      <div class="pill-box" id="kuaSummaryBox"></div>
 
       <div id="reportBody" class="report-body"></div>
 
       <div class="actions">
-        <button class="btn-secondary" onclick="copyReport()">Copy Full Report</button>
+        <button class="btn-secondary" onclick="copyReport()">Copy Full Blueprint</button>
         <button class="btn-secondary" onclick="window.print()">Save as PDF / Print</button>
       </div>
     </div>
@@ -213,16 +296,51 @@
       E:5, N:5, W:5, F:6, O:6, X:6, G:7, P:7, Y:7, H:8, Q:8, Z:8, I:9, R:9
     };
 
-    function reduceNum(n) {
+    const planeMap = {
+      Physical: ["D", "E", "M", "W"],
+      Mental: ["A", "G", "H", "J", "L", "N", "P"],
+      Emotional: ["B", "I", "O", "R", "S", "T", "X", "Z"],
+      Intuitive: ["C", "F", "K", "Q", "U", "V", "Y"]
+    };
+
+    const kuaDetails = {
+      1: { group: "East Group", element: "Water", lucky: "South-East (Sheng Qi/Wealth), East (Tian Yi/Health), South (Yan Nian/Harmony), North (Fu Wei/Stability)", unlucky: "West (Ho Hai), North-East (Wu Gui), North-West (Liu Sha), South-West (Jue Ming)" },
+      2: { group: "West Group", element: "Earth", lucky: "North-East (Sheng Qi/Wealth), West (Tian Yi/Health), North-West (Yan Nian/Harmony), South-West (Fu Wei/Stability)", unlucky: "East (Ho Hai), South-East (Wu Gui), South (Liu Sha), North (Jue Ming)" },
+      3: { group: "East Group", element: "Wood", lucky: "South (Sheng Qi/Wealth), North (Tian Yi/Health), South-East (Yan Nian/Harmony), East (Fu Wei/Stability)", unlucky: "South-West (Ho Hai), North-West (Wu Gui), North-East (Liu Sha), West (Jue Ming)" },
+      4: { group: "East Group", element: "Wood", lucky: "North (Sheng Qi/Wealth), South (Tian Yi/Health), East (Yan Nian/Harmony), South-East (Fu Wei/Stability)", unlucky: "North-West (Ho Hai), South-West (Wu Gui), West (Liu Sha), North-East (Jue Ming)" },
+      6: { group: "West Group", element: "Metal", lucky: "West (Sheng Qi/Wealth), North-East (Tian Yi/Health), South-West (Yan Nian/Harmony), North-West (Fu Wei/Stability)", unlucky: "South-East (Ho Hai), East (Wu Gui), North (Liu Sha), South (Jue Ming)" },
+      7: { group: "West Group", element: "Metal", lucky: "North-West (Sheng Qi/Wealth), South-West (Tian Yi/Health), North-East (Yan Nian/Harmony), West (Fu Wei/Stability)", unlucky: "North (Ho Hai), South (Wu Gui), South-East (Liu Sha), East (Jue Ming)" },
+      8: { group: "West Group", element: "Earth", lucky: "South-West (Sheng Qi/Wealth), North-West (Tian Yi/Health), West (Yan Nian/Harmony), North-East (Fu Wei/Stability)", unlucky: "South (Ho Hai), North (Wu Gui), East (Liu Sha), South-East (Jue Ming)" },
+      9: { group: "East Group", element: "Fire", lucky: "East (Sheng Qi/Wealth), South-East (Tian Yi/Health), North (Yan Nian/Harmony), South (Fu Wei/Stability)", unlucky: "North-East (Ho Hai), West (Wu Gui), South-West (Liu Sha), North-West (Jue Ming)" }
+    };
+
+    function reduceNum(n, keepMaster = false) {
       while (n > 9) {
+        if (keepMaster && (n === 11 || n === 22 || n === 33)) return n;
         n = String(n).split("").reduce((a, b) => a + Number(b), 0);
       }
       return n;
     }
 
+    function sumDigits(n) {
+      return String(n).split("").reduce((a, b) => a + Number(b), 0);
+    }
+
+    function computeKua(year, gender) {
+      let lastTwo = reduceNum(year % 100);
+      let kua = gender === "male" ? 10 - lastTwo : lastTwo + 5;
+      if (year >= 2000) {
+        kua = gender === "male" ? 9 - lastTwo : lastTwo + 6;
+      }
+      kua = reduceNum(Math.abs(kua)) || 9;
+      if (kua === 5) kua = gender === "male" ? 2 : 8;
+      return kua;
+    }
+
     async function generateChart() {
       const name = document.getElementById("fullName").value.trim();
       const dob = document.getElementById("dob").value;
+      const gender = document.getElementById("gender").value;
       const errorBox = document.getElementById("errorBox");
       errorBox.style.display = "none";
 
@@ -234,22 +352,86 @@
 
       const [year, month, day] = dob.split("-").map(Number);
       const mulank = reduceNum(day);
-      const bhagyank = reduceNum(
-        String(year).split("").concat(String(month).split(""), String(day).split(""))
-          .reduce((a, b) => a + Number(b), 0)
-      );
+      const bhagyank = reduceNum(sumDigits(year) + sumDigits(month) + sumDigits(day));
 
-      const cleanLetters = name.toUpperCase().replace(/[^A-Z]/g, "").split("");
-      const chaldeanCompound = cleanLetters.reduce((sum, ch) => sum + (chaldeanMap[ch] || 0), 0);
+      const letters = name.toUpperCase().replace(/[^A-Z]/g, "").split("");
+      const vowelsSet = new Set(["A", "E", "I", "O", "U"]);
+
+      const chaldeanCompound = letters.reduce((s, c) => s + (chaldeanMap[c] || 0), 0);
       const chaldeanTotal = reduceNum(chaldeanCompound);
-      const pythagoreanCompound = cleanLetters.reduce((sum, ch) => sum + (pythMap[ch] || 0), 0);
-      const pythagoreanTotal = reduceNum(pythagoreanCompound);
 
+      const pythTotalRaw = letters.reduce((s, c) => s + (pythMap[c] || 0), 0);
+      const pythagoreanTotal = reduceNum(pythTotalRaw);
+
+      const soulRaw = letters.filter(c => vowelsSet.has(c)).reduce((s, c) => s + pythMap[c], 0);
+      const soulUrge = reduceNum(soulRaw, true);
+
+      const persRaw = letters.filter(c => !vowelsSet.has(c)).reduce((s, c) => s + pythMap[c], 0);
+      const personality = reduceNum(persRaw, true);
+
+      const maturity = reduceNum(bhagyank + pythagoreanTotal, true);
+
+      // Karmic Debt check (13, 14, 16, 19)
+      const karmicCandidates = [
+        { label: "Birth Day", val: day },
+        { label: "Destiny Sum", val: sumDigits(year) + sumDigits(month) + sumDigits(day) },
+        { label: "Chaldean Name", val: chaldeanCompound },
+        { label: "Expression Sum", val: pythTotalRaw },
+        { label: "Soul Urge Sum", val: soulRaw },
+        { label: "Personality Sum", val: persRaw }
+      ];
+      const karmicDebts = [];
+      karmicCandidates.forEach(item => {
+        if ([13, 14, 16, 19].includes(item.val)) {
+          karmicDebts.push(`${item.val} (${item.label})`);
+        }
+      });
+
+      // Karmic Lessons (missing numbers 1-9 in Pythagorean name)
+      const presentNums = new Set(letters.map(c => pythMap[c]));
+      const karmicLessons = [];
+      for (let i = 1; i <= 9; i++) {
+        if (!presentNums.has(i)) karmicLessons.push(i);
+      }
+
+      // Pinnacles & Challenges
+      const mRed = reduceNum(month);
+      const dRed = reduceNum(day);
+      const yRed = reduceNum(year);
+      const firstEnd = 36 - bhagyank;
+      const pinnacles = [
+        { cycle: "1st Pinnacle", span: `Birth – Age ${firstEnd}`, p: reduceNum(mRed + dRed, true), c: Math.abs(mRed - dRed) },
+        { cycle: "2nd Pinnacle", span: `Age ${firstEnd + 1} – ${firstEnd + 9}`, p: reduceNum(dRed + yRed, true), c: Math.abs(dRed - yRed) },
+        { cycle: "3rd Pinnacle", span: `Age ${firstEnd + 10} – ${firstEnd + 18}`, p: reduceNum(reduceNum(mRed + dRed) + reduceNum(dRed + yRed), true), c: Math.abs(Math.abs(mRed - dRed) - Math.abs(dRed - yRed)) },
+        { cycle: "4th Pinnacle", span: `Age ${firstEnd + 19}+`, p: reduceNum(mRed + yRed, true), c: Math.abs(mRed - yRed) }
+      ];
+
+      // Planes of Expression
+      const planes = { Physical: 0, Mental: 0, Emotional: 0, Intuitive: 0 };
+      letters.forEach(c => {
+        for (const [plane, arr] of Object.entries(planeMap)) {
+          if (arr.includes(c)) planes[plane]++;
+        }
+      });
+      const totalLetters = letters.length || 1;
+
+      // Kua Number
+      const kua = computeKua(year, gender);
+      const kuaInfo = kuaDetails[kua];
+
+      // Alignment Score
       let score = 62;
       if (friends[mulank]?.includes(chaldeanTotal)) score += 16;
       if (friends[bhagyank]?.includes(chaldeanTotal)) score += 14;
       if (friends[mulank]?.includes(bhagyank)) score += 6;
       if (chaldeanTotal === mulank || chaldeanTotal === bhagyank) score = Math.min(98, score + 4);
+
+      // Populate UI Cards
+      document.getElementById("scoreVal").textContent = `${score}%`;
+      document.getElementById("harmonySummary").textContent =
+        score >= 85 ? "Strong Planetary Harmony between Name & Birth Numbers" :
+        score >= 72 ? "Balanced Vibration with Moderate Scope for Phonetic Refinement" :
+        "Planetary Friction Detected — Directional & Mantra Remedies Recommended";
 
       document.getElementById("mulankVal").textContent = mulank;
       document.getElementById("mulankPlanet").textContent = planets[mulank];
@@ -257,13 +439,40 @@
       document.getElementById("bhagyankPlanet").textContent = planets[bhagyank];
       document.getElementById("chaldeanVal").textContent = `${chaldeanCompound} → ${chaldeanTotal}`;
       document.getElementById("chaldeanPlanet").textContent = planets[chaldeanTotal];
-      document.getElementById("pythVal").textContent = `${pythagoreanCompound} → ${pythagoreanTotal}`;
-      document.getElementById("pythPlanet").textContent = planets[pythagoreanTotal];
-      document.getElementById("scoreVal").textContent = `${score}%`;
-      document.getElementById("harmonySummary").textContent =
-        score >= 85 ? "Strong Planetary Harmony between Name & Birth Numbers" :
-        score >= 72 ? "Balanced Vibration with Moderate Scope for Phonetic Refinement" :
-        "Planetary Friction Detected — Directional & Mantra Remedies Recommended";
+      document.getElementById("soulUrgeVal").textContent = soulUrge;
+      document.getElementById("soulUrgeSub").textContent = planets[reduceNum(soulUrge)];
+      document.getElementById("persVal").textContent = personality;
+      document.getElementById("persSub").textContent = planets[reduceNum(personality)];
+      document.getElementById("matVal").textContent = maturity;
+      document.getElementById("matSub").textContent = planets[reduceNum(maturity)];
+
+      document.getElementById("karmicSummaryBox").innerHTML = `
+        <strong>Karmic Debt Numbers:</strong> ${karmicDebts.length ? karmicDebts.join(", ") : "None (Clear Karmic Slate)"}<br/>
+        <strong>Karmic Lessons (Missing Name Numbers):</strong> ${karmicLessons.length ? karmicLessons.map(n => `${n} (${planets[n].split(" ")[0]})`).join(", ") : "All 1–9 Energies Present"}
+      `;
+
+      document.getElementById("cyclesBody").innerHTML = pinnacles.map(row => `
+        <tr>
+          <td><strong>${row.cycle}</strong></td>
+          <td>${row.span}</td>
+          <td><strong>${row.p}</strong> (${planets[reduceNum(row.p)].split(" ")[0]})</td>
+          <td><strong>${row.c}</strong> (${row.c === 0 ? "All-Round Mastery" : planets[row.c].split(" ")[0]})</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("planesGrid").innerHTML = Object.entries(planes).map(([plane, count]) => `
+        <div class="stat">
+          <div class="stat-label">${plane} Plane</div>
+          <div class="stat-val">${count} letters</div>
+          <div class="stat-sub">${Math.round((count / totalLetters) * 100)}% of Expression</div>
+        </div>
+      `).join("");
+
+      document.getElementById("kuaSummaryBox").innerHTML = `
+        <strong>Kua Number ${kua}</strong> (${kuaInfo.group} • Element: ${kuaInfo.element})<br/>
+        <span style="color:#1E5F5B;"><strong>Lucky Directions:</strong> ${kuaInfo.lucky}</span><br/>
+        <span style="color:#B42318;"><strong>Unlucky Directions:</strong> ${kuaInfo.unlucky}</span>
+      `;
 
       const btn = document.getElementById("calcBtn");
       const loader = document.getElementById("loader");
@@ -278,9 +487,11 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            name, dob, mulank, bhagyank,
-            chaldeanTotal, chaldeanCompound,
-            pythagoreanTotal, alignmentScore: score
+            name, dob, gender, mulank, bhagyank,
+            chaldeanTotal, chaldeanCompound, pythagoreanTotal,
+            soulUrge, personality, maturity,
+            karmicDebts, karmicLessons, pinnacles, planes,
+            kua, kuaInfo, alignmentScore: score
           })
         });
         const data = await res.json();
@@ -300,7 +511,7 @@
     function copyReport() {
       const text = document.getElementById("result").innerText;
       navigator.clipboard.writeText(text);
-      alert("Full Numerology Chart copied to clipboard!");
+      alert("Complete Deep Numerology & Kua Blueprint copied to clipboard!");
     }
   </script>
 </body>
